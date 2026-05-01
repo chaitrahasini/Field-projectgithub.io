@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkinSense AI | Premium Skincare</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <audio id="popSound" src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAo"></audio>
+
+    <main id="app-container">
+        <section id="auth-screen" class="screen">
+            <div class="glass-card auth-card">
+                <h1 class="logo-text">SkinSense <span class="gradient-text">AI</span></h1>
+                <div id="auth-toggle">
+                    <button onclick="toggleAuth('login')">Login</button>
+                    <button onclick="toggleAuth('signup')">Sign Up</button>
+                </div>
+                <form id="loginForm">
+                    <input type="email" id="lEmail" placeholder="Email Address" required>
+                    <input type="password" id="lPass" placeholder="Password" required>
+                    <button type="submit" class="primary-btn accent-gradient">Sign In</button>
+                </form>
+                <form id="signupForm" class="hidden">
+                    <input type="text" id="sName" placeholder="Full Name" required>
+                    <input type="email" id="sEmail" placeholder="Email Address" required>
+                    <input type="password" id="sPass" placeholder="Password" required>
+                    <button type="submit" class="primary-btn accent-gradient">Create Account</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="dashboard" class="screen hidden">
+            <div class="dash-hero">
+                <div class="badge">🪄 AI-POWERED SKIN ANALYSIS</div>
+                <h1>Personalized <span class="gradient-text">Skincare Starts Here</span></h1>
+                <p>Discover your unique skin type in minutes. Get a science-backed personalized routine tailored to you.</p>
+                
+                <div class="hero-btns">
+                    <button class="primary-btn accent-gradient hero-btn" onclick="startQuiz()">Analyze My Skin →</button>
+                    <button class="secondary-btn dark-btn hero-btn">Explore Ingredients</button>
+                </div>
+
+                <div class="stats-bar">
+                    <div><strong>4</strong> Skin Types</div>
+                    <div><strong>7</strong> Quiz Questions</div>
+                    <div><strong>6+</strong> Key Actives</div>
+                </div>
+            </div>
+
+            <div id="quiz-container" class="glass-card hidden">
+                <h2 id="question-text"></h2>
+                <div id="answer-buttons"></div>
+            </div>
+
+            <div id="results-display" class="glass-card hidden">
+                <h2 class="gradient-text">Analysis Complete</h2>
+                <div id="analysis-text"></div>
+                <div id="recommendations-list"></div>
+                <button class="secondary-btn dark-btn" onclick="location.reload()">Start Over</button>
+            </div>
+
+            <div class="ingredients-section">
+                <div class="badge">🧪 SCIENCE-BACKED ACTIVES</div>
+                <h2 class="section-title">Skincare <span class="gradient-text">Ingredients Guide</span></h2>
+                <div class="ing-grid">
+                    <div class="ing-card" style="border-top: 3px solid #ffcc00;">
+                        <h3>🍋 Vitamin C</h3>
+                        <p>Neutralizes UV damage and brightens dull skin tone.</p>
+                        <div class="tag">AM BEST</div>
+                    </div>
+                    <div class="ing-card" style="border-top: 3px solid #a855f7;">
+                        <h3>🌟 Retinol</h3>
+                        <p>Clinically proven to reduce wrinkles and speed cell turnover.</p>
+                        <div class="tag">PM ONLY</div>
+                    </div>
+                    <div class="ing-card" style="border-top: 3px solid #10b981;">
+                        <h3>🛡️ Ceramides</h3>
+                        <p>Restores the skin's natural moisture barrier.</p>
+                        <div class="tag">AM + PM</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
